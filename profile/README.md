@@ -1,8 +1,8 @@
 # MacInfer
 
-MacInfer runs large mixture-of-experts language models on Apple silicon Macs. It keeps the experts that the model uses most in RAM and reads the others from the SSD, so a model can be larger than the RAM of the Mac. It uses the official checkpoint weights without re-quantization.
+MacInfer runs large mixture-of-experts language models on Apple silicon Macs. A mixture-of-experts model uses only a few of its expert subnetworks for each token. MacInfer keeps the experts that the model uses most in RAM. It reads the other experts from the SSD, so a model can be larger than the RAM of the Mac. It uses the official checkpoint weights without re-quantization (conversion to a smaller number format).
 
-On a MacBook Pro with 24 GB of RAM, MacInfer runs DeepSeek-V4-Flash (284B parameters, 156 GB of weights) at 7.7 tokens per second with exact routing. Every number on the project page comes from a dated measurement in the [decision records](https://github.com/macinfer/macinfer/tree/main/docs/adr).
+On a MacBook Pro with 24 GB of RAM, MacInfer runs DeepSeek-V4-Flash at 7.7 tokens per second. That model has 284B parameters and 156 GB of weights. The speed is for exact routing, which picks the same experts as the reference model. Every number on the project page comes from a dated measurement in the [decision records](https://github.com/macinfer/macinfer/tree/main/docs/adr).
 
 ```bash
 brew install macinfer/tap/macinfer
